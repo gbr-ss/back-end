@@ -1,0 +1,10 @@
+{
+    "nome": "Yuri",
+    "idade": 27,
+    "cidade": "São Paulo",
+    "cursos": [
+        "Power BI",
+        "Front-end",
+        "SQL"
+    ]
+}

@@ -1,0 +1,6 @@
+{
+    "nome":"Davi",
+    "idade": 31,
+    "cidade": "São Paulo",
+    "cursos": ["Back-end","Front-end", "SQL"]
+}
