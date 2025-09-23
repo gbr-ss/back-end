@@ -58,4 +58,4 @@ print("Dados atualizados com sucesso!")
 cursor.execute("SELECT * FROM alunos")
 #fetchall traz todas as linhas da consulta
 for linha in cursor.fetchall():
-    print(f"ID{linhas[0]}| NOME: {linha[1]} | IDADE: {linha[2]} | CURSO: {linha[3]}")
+    print(f"ID{linha[0]}| NOME: {linha[1]} | IDADE: {linha[2]} | CURSO: {linha[3]}")
