@@ -60,22 +60,25 @@ cursor = conexao.cursor()
 # for linha in cursor.fetchall():
 #     print(f"ID{linha[0]}| NOME: {linha[1]} | IDADE: {linha[2]} | CURSO: {linha[3]}")
 
-#Deletando dados do banco de dados
-def deletar_aluno(id_aluno):
+#Deletando dados do banco
+def deletar_aluno():
     try:
-        conexao.sqlite3.connect("escola.db")
+        conexao = sqlite3.connect("escola.db")
         cursor = conexao.cursor()
-        cursor.execute("DELETE FROM alunos WHERE id = ?", (id_aluno))
+       
+        id_aluno = int(input("Digite o id do aluno que deseja deletar: "))
+        cursor.execute("DELETE FROM alunos WHERE id = ?", (id_aluno,))
         conexao.commit()
+       
         #Verificar se o aluno foi realmente deletado
         if cursor.rowcount > 0:
             print("Aluno removido com sucesso!")
         else:
-            print("Nenhum aluno cadastrad com o ID fornecido")
+            print("Nenhum aluno cadastrado com o ID fornecido")
     except Exception as erro:
         print(f"Erro ao tentar excluir o aluno {erro}")
     finally:
+        #Sempre fecha a conexão, com sucesso ou erro
         if conexao:
-            conexao.clese()
-deletar = int(input("Digite o id do aluno que deseja deletar: "))
-deletar_aluno(deletar)
+            conexao.close()
+deletar_aluno()
