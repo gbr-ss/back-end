@@ -45,17 +45,23 @@ cursor = conexao.cursor()
 # conexao.commit()
 
  #Atualizar os dados no banco de dados (UPDATE)
-cursor.execute("""
-UPDATE alunos
-SET idade = ?, curso = ?
-WHERE id = ? 
-""", (30, "BACK", 1) )                
+# cursor.execute("""
+# UPDATE alunos
+# SET idade = ?, curso = ?
+# WHERE id = ? 
+# """, (30, "BACK", 1) )                
+# conexao.commit()
+# print("Dados atualizados com sucesso!")
+
+
+# #Consultar os dados no banco de dados
+# cursor.execute("SELECT * FROM alunos")
+# #fetchall traz todas as linhas da consulta
+# for linha in cursor.fetchall():
+#     print(f"ID{linha[0]}| NOME: {linha[1]} | IDADE: {linha[2]} | CURSO: {linha[3]}")
+
+#Deletando dados do banco de dados
+cursor.execute("DELETE FROM alunos WHERE id = ?", (3,))
 conexao.commit()
-print("Dados atualizados com sucesso!")
-
-
-#Consultar os dados no banco de dados
-cursor.execute("SELECT * FROM alunos")
-#fetchall traz todas as linhas da consulta
-for linha in cursor.fetchall():
-    print(f"ID{linha[0]}| NOME: {linha[1]} | IDADE: {linha[2]} | CURSO: {linha[3]}")
+#Sempre fechar a conexão o final
+conexao.close()
